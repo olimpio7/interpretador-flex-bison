@@ -1,0 +1,9 @@
+# Arquivos gerados pelo Flex e Bison
+lex.yy.c
+parser.tab.c
+parser.tab.h
+*.output
+
+# Objetos e binário compilado
+*.o
+interpretador
