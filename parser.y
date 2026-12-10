@@ -6,17 +6,24 @@
 
 int yylex(void);
 void yyerror(const char *s);
+
+// controla se o comando atual deve ser executado (usado pelo if)
+int executar = 1;
 %}
 
 %union {
     double num;
+    int cond;
     char *str;
 }
 
 %token <num> NUMERO
 %token <str> IDENT STRING
-%token SQRT POW PRINT
+%token SQRT POW PRINT IF
+%token MAIOR_IGUAL MENOR_IGUAL IGUAL DIFERENTE
+
 %type <num> expr
+%type <cond> condicao
 
 %left '+' '-'
 %left '*' '/'
@@ -34,37 +41,67 @@ linha:
     | expr '\n'             { printf("%g\n", $1); }
     | atribuicao '\n'
     | comando_print '\n'
+    | comando_if
+    ;
+
+comando_if:
+    IF condicao { executar = $2; } '\n' instrucao_if { executar = 1; }
+    ;
+
+instrucao_if:
+    atribuicao '\n'
+    | comando_print '\n'
+    ;
+
+condicao:
+    expr '>' expr           { $$ = ($1 > $3); }
+    | expr '<' expr         { $$ = ($1 < $3); }
+    | expr MAIOR_IGUAL expr { $$ = ($1 >= $3); }
+    | expr MENOR_IGUAL expr { $$ = ($1 <= $3); }
+    | expr IGUAL expr       { $$ = ($1 == $3); }
+    | expr DIFERENTE expr   { $$ = ($1 != $3); }
     ;
 
 atribuicao:
     IDENT '=' expr {
-        definir_variavel($1, $3);
+        if (executar) {
+            definir_variavel($1, $3);
+        }
         free($1);
     }
     ;
 
 comando_print:
-    PRINT lista_args        { printf("\n"); }
+    PRINT lista_args        { if (executar) printf("\n"); }
     ;
 
 lista_args:
     arg_print
-    | lista_args ','        { printf(" "); } arg_print
+    | lista_args ','        { if (executar) printf(" "); } arg_print
     ;
 
 arg_print:
-    STRING                  { printf("%s", $1); free($1); }
-    | expr                  { printf("%g", $1); }
+    STRING                  { if (executar) printf("%s", $1); free($1); }
+    | expr                  { if (executar) printf("%g", $1); }
     ;
 
 expr:
     NUMERO                  { $$ = $1; }
-    | IDENT                 { $$ = obter_variavel($1); free($1); }
+    | IDENT                 {
+        if (executar) {
+            $$ = obter_variavel($1);
+        } else {
+            $$ = 0;
+        }
+        free($1);
+    }
     | expr '+' expr         { $$ = $1 + $3; }
     | expr '-' expr         { $$ = $1 - $3; }
     | expr '*' expr         { $$ = $1 * $3; }
     | expr '/' expr         {
-        if ($3 == 0) {
+        if (!executar) {
+            $$ = 0;
+        } else if ($3 == 0) {
             fprintf(stderr, "Erro: divisao por zero\n");
             $$ = 0;
         } else {
@@ -75,14 +112,16 @@ expr:
     | '(' expr ')'          { $$ = $2; }
     | SQRT '(' expr ')'     {
         // evita raiz de numero negativo
-        if ($3 < 0) {
+        if (!executar) {
+            $$ = 0;
+        } else if ($3 < 0) {
             fprintf(stderr, "Erro: raiz quadrada de numero negativo\n");
             $$ = 0;
         } else {
             $$ = sqrt($3);
         }
     }
-    | POW '(' expr ',' expr ')' { $$ = pow($3, $5); }
+    | POW '(' expr ',' expr ')' { $$ = executar ? pow($3, $5) : 0; }
     ;
 
 %%
