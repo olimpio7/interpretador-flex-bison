@@ -1,10 +1,11 @@
 %{
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "parser.tab.h"
 %}
 
-%option noyywrap nounput noinput
+%option noyywrap nounput noinput yylineno
 
 %%
 
@@ -42,6 +43,6 @@
 
 \n                          { return '\n'; }
 [ \t\r]+                    { /* ignora espacos */ }
-.                           { printf("Caractere invalido: %s\n", yytext); }
+.                           { fprintf(stderr, "Erro lexico (linha %d): caractere invalido '%s'\n", yylineno, yytext); }
 
 %%
