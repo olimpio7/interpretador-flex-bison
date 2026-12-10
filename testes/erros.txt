@@ -1,0 +1,9 @@
+a = 10 / 0
+b = sqrt(-9)
+print nao_existe
+
+if 1 > 2
+    c = 10 / 0
+
+@
+print "fim do teste de erros"
