@@ -10,6 +10,16 @@
 
 "sqrt"                      { return SQRT; }
 "pow"                       { return POW; }
+"print"                     { return PRINT; }
+
+\"[^\"\n]*\"                {
+    // copia o texto sem as aspas
+    int len = yyleng - 2;
+    yylval.str = malloc(len + 1);
+    memcpy(yylval.str, yytext + 1, len);
+    yylval.str[len] = '\0';
+    return STRING;
+}
 
 [0-9]+(\.[0-9]+)?           { yylval.num = atof(yytext); return NUMERO; }
 [a-zA-Z_][a-zA-Z0-9_]*      { yylval.str = strdup(yytext); return IDENT; }
