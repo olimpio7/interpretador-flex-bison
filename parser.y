@@ -14,8 +14,8 @@ void yyerror(const char *s);
 }
 
 %token <num> NUMERO
-%token <str> IDENT
-%token SQRT POW
+%token <str> IDENT STRING
+%token SQRT POW PRINT
 %type <num> expr
 
 %left '+' '-'
@@ -31,8 +31,9 @@ programa:
 
 linha:
     '\n'
-    | expr '\n'         { printf("%g\n", $1); }
+    | expr '\n'             { printf("%g\n", $1); }
     | atribuicao '\n'
+    | comando_print '\n'
     ;
 
 atribuicao:
@@ -40,6 +41,20 @@ atribuicao:
         definir_variavel($1, $3);
         free($1);
     }
+    ;
+
+comando_print:
+    PRINT lista_args        { printf("\n"); }
+    ;
+
+lista_args:
+    arg_print
+    | lista_args ','        { printf(" "); } arg_print
+    ;
+
+arg_print:
+    STRING                  { printf("%s", $1); free($1); }
+    | expr                  { printf("%g", $1); }
     ;
 
 expr:
