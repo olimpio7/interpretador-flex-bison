@@ -31,6 +31,7 @@ Os arquivos de teste estao na pasta `testes/`. Depois de compilar, e so rodar:
 ./interpretador testes/exemplo.txt
 ./interpretador testes/condicionais.txt
 ./interpretador testes/expressoes.txt
+./interpretador testes/erros.txt
 ```
 
 ## Limpar os arquivos gerados
