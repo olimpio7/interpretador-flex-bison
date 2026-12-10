@@ -1,0 +1,22 @@
+x = 10
+y = 5
+
+if x > y
+    print "x maior que y"
+if y < x
+    print "y menor que x"
+if x >= 10
+    print "x maior ou igual a 10"
+if y <= 5
+    print "y menor ou igual a 5"
+if x == 10
+    print "x igual a 10"
+if x != y
+    print "x diferente de y"
+
+if x < y
+    print "nao deve imprimir"
+if x == y
+    x = 999
+
+print "x final =", x
