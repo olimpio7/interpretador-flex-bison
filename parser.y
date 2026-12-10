@@ -1,6 +1,7 @@
 %{
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 #include "tabela.h"
 
 int yylex(void);
@@ -14,6 +15,7 @@ void yyerror(const char *s);
 
 %token <num> NUMERO
 %token <str> IDENT
+%token SQRT POW
 %type <num> expr
 
 %left '+' '-'
@@ -56,6 +58,16 @@ expr:
     }
     | '-' expr %prec UMINUS { $$ = -$2; }
     | '(' expr ')'          { $$ = $2; }
+    | SQRT '(' expr ')'     {
+        // evita raiz de numero negativo
+        if ($3 < 0) {
+            fprintf(stderr, "Erro: raiz quadrada de numero negativo\n");
+            $$ = 0;
+        } else {
+            $$ = sqrt($3);
+        }
+    }
+    | POW '(' expr ',' expr ')' { $$ = pow($3, $5); }
     ;
 
 %%
