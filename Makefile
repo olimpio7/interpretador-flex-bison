@@ -1,5 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra
+LDFLAGS = -lm
 
 all: interpretador
 
@@ -10,7 +11,7 @@ lex.yy.c: lexer.l parser.tab.h
 	flex lexer.l
 
 interpretador: parser.tab.c lex.yy.c main.c tabela.c tabela.h
-	$(CC) $(CFLAGS) -o interpretador parser.tab.c lex.yy.c main.c tabela.c
+	$(CC) $(CFLAGS) -o interpretador parser.tab.c lex.yy.c main.c tabela.c $(LDFLAGS)
 
 clean:
 	rm -f interpretador lex.yy.c parser.tab.c parser.tab.h
