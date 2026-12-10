@@ -1,9 +1,22 @@
 #include <stdio.h>
 
-/* Funcao gerada pelo Bison para iniciar a analise sintatica */
 extern int yyparse(void);
+extern FILE *yyin;
 
-int main(void) {
-    /* Executa o parser lendo da entrada padrao (stdin) */
-    return yyparse();
+int main(int argc, char **argv) {
+    if (argc > 1) {
+        yyin = fopen(argv[1], "r");
+        if (!yyin) {
+            fprintf(stderr, "Erro: nao foi possivel abrir o arquivo '%s'\n", argv[1]);
+            return 1;
+        }
+    }
+
+    int resultado = yyparse();
+
+    if (argc > 1) {
+        fclose(yyin);
+    }
+
+    return resultado;
 }
