@@ -11,6 +11,7 @@
 "sqrt"                      { return SQRT; }
 "pow"                       { return POW; }
 "print"                     { return PRINT; }
+"if"                        { return IF; }
 
 \"[^\"\n]*\"                {
     // copia o texto sem as aspas
@@ -24,6 +25,12 @@
 [0-9]+(\.[0-9]+)?           { yylval.num = atof(yytext); return NUMERO; }
 [a-zA-Z_][a-zA-Z0-9_]*      { yylval.str = strdup(yytext); return IDENT; }
 
+">="                        { return MAIOR_IGUAL; }
+"<="                        { return MENOR_IGUAL; }
+"=="                        { return IGUAL; }
+"!="                        { return DIFERENTE; }
+">"                         { return '>'; }
+"<"                         { return '<'; }
 "="                         { return '='; }
 "+"                         { return '+'; }
 "-"                         { return '-'; }
