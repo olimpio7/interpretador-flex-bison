@@ -9,8 +9,8 @@ parser.tab.c parser.tab.h: parser.y
 lex.yy.c: lexer.l parser.tab.h
 	flex lexer.l
 
-interpretador: parser.tab.c lex.yy.c main.c
-	$(CC) $(CFLAGS) -o interpretador parser.tab.c lex.yy.c main.c
+interpretador: parser.tab.c lex.yy.c main.c tabela.c tabela.h
+	$(CC) $(CFLAGS) -o interpretador parser.tab.c lex.yy.c main.c tabela.c
 
 clean:
 	rm -f interpretador lex.yy.c parser.tab.c parser.tab.h
