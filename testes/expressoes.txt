@@ -1,0 +1,13 @@
+a = 2 + 3 * 4
+b = (2 + 3) * 4
+neg = -5 + 10 / 4
+
+print "a =", a, "| b =", b, "| neg =", neg
+
+raiz = sqrt(81)
+pot = pow(2, 5)
+combo = pow(3, 2) + sqrt(16)
+
+print "sqrt(81) =", raiz
+print "pow(2, 5) =", pot
+print "combinado:", combo, "e metade:", combo / 2
